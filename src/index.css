@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+/* Subtle Bear-style custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.55);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(82, 82, 91, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.7);
+}
+
+/* CodeMirror Bear theme integration */
+.cm-editor {
+  height: 100%;
+  outline: none !important;
+  font-family: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.cm-editor .cm-scroller {
+  padding: 20px 36px 80px 36px;
+}
+
+.cm-editor .cm-hashtag {
+  color: #d9383a;
+  background: rgba(217, 56, 58, 0.1);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-weight: 500;
+}
+
+.dark .cm-editor .cm-hashtag {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.14);
+}
+
+.cm-editor .cm-hashtag-sec {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.15);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-weight: 600;
+}
+
+/* Bear Reading Mode Markdown Typography */
+.bear-prose {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #18181b;
+}
+
+.dark .bear-prose {
+  color: #e4e4e7;
+}
+
+.bear-prose h1 {
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+.bear-prose h2 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin: 1.75rem 0 0.75rem;
+}
+
+.bear-prose h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 1.4rem 0 0.5rem;
+}
+
+.bear-prose p {
+  margin: 0.75rem 0;
+}
+
+.bear-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.65rem 0;
+}
+
+.bear-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.65rem 0;
+}
+
+.bear-prose ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+
+.bear-prose li.task-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.35rem 0;
+}
+
+.bear-prose blockquote {
+  border-left: 3px solid #d9383a;
+  padding-left: 1rem;
+  color: #52525b;
+  margin: 1rem 0;
+  font-style: italic;
+}
+
+.dark .bear-prose blockquote {
+  color: #a1a1aa;
+}
+
+.bear-prose code:not(pre code) {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.87em;
+  background: #f4f4f5;
+  color: #d9383a;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.dark .bear-prose code:not(pre code) {
+  background: #27272a;
+  color: #fca5a5;
+}
+
+.bear-prose pre {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.88rem;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.dark .bear-prose pre {
+  background: #141417;
+  border-color: #27272a;
+}
+
+.bear-prose a {
+  color: #d9383a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bear-prose hr {
+  border: none;
+  border-top: 1px solid #e4e4e7;
+  margin: 1.5rem 0;
+}
+
+.dark .bear-prose hr {
+  border-top-color: #27272a;
+}
+
+.bear-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+}
+
+.bear-prose th,
+.bear-prose td {
+  border: 1px solid #e4e4e7;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.dark .bear-prose th,
+.dark .bear-prose td {
+  border-color: #27272a;
+}
+
+.bear-prose th {
+  background: #f4f4f5;
+  font-weight: 600;
+}
+
+.dark .bear-prose th {
+  background: #1e1e22;
+}
+
+/* Minimal highlight.js token styling */
+.hljs-keyword,
+.hljs-selector-tag {
+  color: #d9383a;
+}
+.dark .hljs-keyword,
+.dark .hljs-selector-tag {
+  color: #f87171;
+}
+.hljs-string,
+.hljs-attr {
+  color: #16a34a;
+}
+.dark .hljs-string,
+.dark .hljs-attr {
+  color: #4ade80;
+}
+.hljs-number,
+.hljs-literal {
+  color: #d97706;
+}
+.hljs-comment {
+  color: #71717a;
+  font-style: italic;
+}
+.hljs-title,
+.hljs-function {
+  color: #2563eb;
+}
+.dark .hljs-title,
+.dark .hljs-function {
+  color: #60a5fa;
+}
+
+/* TipTap Visual WYSIWYG (Modo Bloc de notas sencillo) */
+.tiptap-editor .ProseMirror {
+  outline: none;
+  min-height: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #a1a1aa;
+  pointer-events: none;
+  height: 0;
+}
+
+.dark .tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: #52525b;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.35rem 0;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li > label {
+  display: inline-flex;
+  align-items: center;
+  padding-top: 0.28rem;
+  user-select: none;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #d9383a;
+  cursor: pointer;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li > div > p {
+  margin: 0;
+}
+
+.tiptap-editor .ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  text-decoration: line-through;
+  color: #71717a;
+}
+
+.tiptap-editor .ProseMirror .tableWrapper {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.tiptap-editor .ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.tiptap-editor .ProseMirror td,
+.tiptap-editor .ProseMirror th {
+  min-width: 72px;
+  border: 1px solid #d4d4d8;
+  padding: 7px 10px;
+  vertical-align: top;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.dark .tiptap-editor .ProseMirror td,
+.dark .tiptap-editor .ProseMirror th {
+  border-color: #3f3f46;
+}
+
+.tiptap-editor .ProseMirror th {
+  background: #f4f4f5;
+  font-weight: 600;
+}
+
+.dark .tiptap-editor .ProseMirror th {
+  background: #27272a;
+}
+
+.tiptap-editor .ProseMirror td > p,
+.tiptap-editor .ProseMirror th > p {
+  margin: 0;
+}
+
+.tiptap-editor .ProseMirror .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(217, 56, 58, 0.12);
+  pointer-events: none;
+}
+
+.tiptap-editor .ProseMirror .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: #d9383a;
+  pointer-events: none;
+}

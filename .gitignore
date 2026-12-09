@@ -1,0 +1,19 @@
+﻿# Dependencias y builds de frontend
+node_modules/
+dist/
+.vite/
+
+# Artefactos pesados de Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Paquetes MSIX compilados y staging
+src-tauri/msix/stage/
+*.msix
+*.msi
+*.exe
+
+# Logs y archivos del sistema
+*.log
+.DS_Store
+Thumbs.db
