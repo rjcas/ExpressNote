@@ -1,0 +1,47 @@
+New-Item -ItemType Directory -Path ".\.github\workflows" -Force | Out-Null
+
+$workflow = @"
+name: Build ExpressNote macOS Intel (x86_64)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Rust & x86_64 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build Tauri app (x86_64)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: `${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: --target x86_64-apple-darwin --bundles app,dmg
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExpressNote-macOS-x86_64
+          path: |
+            src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
+            src-tauri/target/x86_64-apple-darwin/release/bundle/macos/*.app
+"@
+
+Set-Content -Path ".\.github\workflows\build-macos.yml" -Value $workflow -Encoding UTF8
