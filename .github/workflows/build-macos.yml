@@ -1,7 +1,4 @@
-New-Item -ItemType Directory -Path ".\.github\workflows" -Force | Out-Null
-
-$workflow = @"
-name: Build ExpressNote macOS Intel (x86_64)
+﻿name: Build ExpressNote macOS Intel (x86_64)
 
 on:
   push:
@@ -31,7 +28,7 @@ jobs:
       - name: Build Tauri app (x86_64)
         uses: tauri-apps/tauri-action@v0
         env:
-          GITHUB_TOKEN: `${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: --target x86_64-apple-darwin --bundles app,dmg
 
@@ -42,6 +39,3 @@ jobs:
           path: |
             src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/*.dmg
             src-tauri/target/x86_64-apple-darwin/release/bundle/macos/*.app
-"@
-
-Set-Content -Path ".\.github\workflows\build-macos.yml" -Value $workflow -Encoding UTF8
